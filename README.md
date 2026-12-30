@@ -10,6 +10,9 @@ An interactive AI Agent built using Python, Streamlit and Google's Gemini API. T
 - Live calculator tool-call counter
 - Error handling
 - Interactive Streamlit interface
+- Human-in-the-Loop approval demonstration
+- User-controlled action approval and rejection
+- Calculator tool execution tracking
 
 ## Technologies Used
 - Python
