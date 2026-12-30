@@ -13,6 +13,9 @@ st.write("Welcome! Let's build an intelligent AI Agent.")
 # Initialize memory
 if "messages" not in st.session_state:
     st.session_state.messages = []
+    # Initialize tool-call counter
+if "tool_calls" not in st.session_state:
+    st.session_state.tool_calls = 0
 
 # Gemini connection
 client = genai.Client(
@@ -22,6 +25,8 @@ client = genai.Client(
 # Calculator tool
 def calculator(expression: str) -> str:
     """Calculate a mathematical expression."""
+    st.session_state.tool_calls += 1
+
     try:
         return str(eval(expression, {"__builtins__": {}}, {}))
     except Exception:
@@ -31,6 +36,10 @@ def calculator(expression: str) -> str:
 st.divider()
 st.subheader("💬 Chat with your AI Agent")
 st.info("🟢 AI Agent is online and ready!")
+st.metric(
+    label="Calculator Tool Calls",
+    value=st.session_state.tool_calls
+)
 
 # Clear chat
 if st.button("🗑️ Clear Chat"):
