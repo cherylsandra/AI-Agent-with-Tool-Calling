@@ -34,6 +34,28 @@ def calculator(expression: str) -> str:
 
 
 st.divider()
+st.divider()
+st.subheader("🔐 Human Approval Demo")
+
+st.write("The AI Agent requires user approval before performing an action.")
+
+if st.button("Request Approval"):
+    st.session_state.approval_requested = True
+
+if st.session_state.get("approval_requested", False):
+
+    st.warning("The Agent is requesting your permission.")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        if st.button("Approve"):
+            st.success("Action approved!")
+
+    with col2:
+        if st.button("Reject"):
+            st.error("Action rejected!")
+            st.session_state.approval_requested = False
 st.subheader("💬 Chat with your AI Agent")
 st.info("🟢 AI Agent is online and ready!")
 st.metric(
