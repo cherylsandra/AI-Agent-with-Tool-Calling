@@ -4,11 +4,10 @@
 An interactive AI Agent built using Python, Streamlit and Google's Gemini API. The application demonstrates AI-powered conversations, calculator tool integration and short-term conversation memory.
 
 ## Features
-- Gemini API integration
-- Python calculator tool
-- Function calling support
-- Conversation history
-- Clear chat functionality
+- Gemini-powered AI responses
+- Calculator function calling
+- Session-based conversation memory
+- Live calculator tool-call counter
 - Error handling
 - Interactive Streamlit interface
 
